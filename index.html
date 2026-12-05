@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlatGratis - Alat Online Gratis</title>
+  <meta name="description" content="Gunakan berbagai alat online gratis: kalkulator, penghitung diskon, umur, dan kata.">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f6fb;
+      color: #222;
+    }
+
+    header {
+      background: #1769e0;
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+    }
+
+    header p {
+      margin: 0;
+    }
+
+    nav {
+      background: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav a {
+      color: #1769e0;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 850px;
+      margin: 25px auto;
+      padding: 0 15px;
+    }
+
+    .tool {
+      background: white;
+      padding: 22px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #00000010;
+    }
+
+    h2 {
+      color: #1769e0;
+      margin-top: 0;
+    }
+
+    input, textarea, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+
+    input, textarea {
+      border: 1px solid #ccc;
+    }
+
+    button {
+      border: none;
+      background: #1769e0;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1053b5;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #16833c;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>AlatGratis</h1>
+  <p>Kumpulan alat online gratis dan mudah digunakan</p>
+</header>
+
+<nav>
+  <a href="#kalkulator">Kalkulator</a>
+  <a href="#diskon">Diskon</a>
+  <a href="#umur">Umur</a>
+  <a href="#kata">Penghitung Kata</a>
+</nav>
+
+<main>
+
+  <section class="tool" id="kalkulator">
+    <h2>Kalkulator Sederhana</h2>
+    <input type="number" id="angka1" placeholder="Angka pertama">
+    <input type="number" id="angka2" placeholder="Angka kedua">
+    <button onclick="hitung()">Hitung</button>
+    <div class="result" id="hasilKalkulator"></div>
+  </section>
+
+  <section class="tool" id="diskon">
+    <h2>Kalkulator Diskon</h2>
+    <input type="number" id="harga" placeholder="Harga barang (Rp)">
+    <input type="number" id="persen" placeholder="Diskon (%)">
+    <button onclick="diskon()">Hitung Diskon</button>
+    <div class="result" id="hasilDiskon"></div>
+  </section>
+
+  <section class="tool" id="umur">
+    <h2>Kalkulator Umur</h2>
+    <label for="tanggalLahir">Masukkan tanggal lahir:</label>
+    <input type="date" id="tanggalLahir">
+    <button onclick="umur()">Hitung Umur</button>
+    <div class="result" id="hasilUmur"></div>
+  </section>
+
+  <section class="tool" id="kata">
+    <h2>Penghitung Kata dan Karakter</h2>
+    <textarea id="teks" rows="5" placeholder="Tulis atau tempel teks di sini..." oninput="hitungKata()"></textarea>
+    <div class="result" id="hasilKata">
+      Kata: 0 | Karakter: 0
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 AlatGratis. Semua hak dilindungi.</p>
+  <p>Alat online gratis untuk semua.</p>
+</footer>
+
+<script>
+  function hitung() {
+    const a = Number(document.getElementById("angka1").value);
+    const b = Number(document.getElementById("angka2").value);
+
+    if (
+      document.getElementById("angka1").value === "" ||
+      document.getElementById("angka2").value === ""
+    ) {
+      document.getElementById("hasilKalkulator").textContent =
+        "Masukkan kedua angka terlebih dahulu.";
+      return;
+    }
+
+    document.getElementById("hasilKalkulator").textContent =
+      "Hasil: " + (a + b);
+  }
+
+  function diskon() {
+    const hargaInput = document.getElementById("harga").value;
+    const persenInput = document.getElementById("persen").value;
+    const harga = Number(hargaInput);
+    const persen = Number(persenInput);
+    const hasil = document.getElementById("hasilDiskon");
+
+    if (
+      hargaInput === "" || persenInput === "" ||
+      harga < 0 || persen < 0 || persen > 100
+    ) {
+      hasil.textContent = "Masukkan harga dan diskon yang valid (0–100%).";
+      return;
+    }
+
+    const potongan = harga * persen / 100;
+    const total = harga - potongan;
+
+    hasil.textContent =
+      "Potongan: Rp" + potongan.toLocaleString("id-ID") +
+      " | Harga akhir: Rp" + total.toLocaleString("id-ID");
+  }
+
+  function umur() {
+    const input = document.getElementById("tanggalLahir").value;
+    const hasil = document.getElementById("hasilUmur");
+
+    if (!input) {
+      hasil.textContent = "Masukkan tanggal lahir terlebih dahulu.";
+      return;
+    }
+
+    const lahir = new Date(input + "T00:00:00");
+    const sekarang = new Date();
+
+    if (lahir > sekarang) {
+      hasil.textContent = "Tanggal lahir tidak boleh di masa depan.";
+      return;
+    }
+
+    let tahun = sekarang.getFullYear() - lahir.getFullYear();
+    let bulan = sekarang.getMonth() - lahir.getMonth();
+    let hari = sekarang.getDate() - lahir.getDate();
+
+    if (hari < 0) {
+      bulan--;
+      hari += new Date(
+        sekarang.getFullYear(),
+        sekarang.getMonth(),
+        0
+      ).getDate();
+    }
+
+    if (bulan < 0) {
+      tahun--;
+      bulan += 12;
+    }
+
+    hasil.textContent =
+      "Umur: " + tahun + " tahun, " +
+      bulan + " bulan, " + hari + " hari.";
+  }
+
+  function hitungKata() {
+    const teks = document.getElementById("teks").value;
+    const kata = teks.trim() === ""
+      ? 0
+      : teks.trim().split(/\s+/).length;
+
+    document.getElementById("hasilKata").textContent =
+      "Kata: " + kata + " | Karakter: " + teks.length;
+  }
+</script>
+
+</body>
+</html>
